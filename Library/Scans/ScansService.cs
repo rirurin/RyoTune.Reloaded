@@ -147,8 +147,9 @@ public class ScansService : IScans
     /// <inheritdoc />
     public void AddScan(string id, Action<nint> onSuccess, Action? onFail = null)
     {
-        var scan = CreateOrGetScan(id);
-        scan.AddReceiver(onSuccess, onFail);
+        if (_scans.TryGetValue(id, out var scan)) scan.AddReceiver(onSuccess, onFail);
+        // var scan = CreateOrGetScan(id);
+        // scan.AddReceiver(onSuccess, onFail);
     }
 
     /// <inheritdoc />
@@ -158,9 +159,14 @@ public class ScansService : IScans
     /// <inheritdoc />
     public void AddScan(string id, string? pattern, Action<nint> onSuccess, Action? onFail = null)
     {
-        var scan = CreateOrGetScan(id);
-        scan.AddCandidate(new() { Pattern = pattern });
-        scan.AddReceiver(onSuccess, onFail);
+        if (_scans.TryGetValue(id, out var scan))
+        {
+            scan.AddCandidate(new() { Pattern = pattern });
+            scan.AddReceiver(onSuccess, onFail);           
+        }
+        // var scan = CreateOrGetScan(id);
+        // scan.AddCandidate(new() { Pattern = pattern });
+        // scan.AddReceiver(onSuccess, onFail);
     }
 
     /// <inheritdoc />
@@ -170,9 +176,14 @@ public class ScansService : IScans
     /// <inheritdoc />
     public void AddScan(string id, nint defaultResult, Action<nint> onSuccess, Action? onFail = null)
     {
-        var scan = CreateOrGetScan(id);
-        scan.SetDefault(defaultResult);
-        scan.AddReceiver(onSuccess, onFail);
+        if (_scans.TryGetValue(id, out var scan))
+        {
+            scan.SetDefault(defaultResult);
+            scan.AddReceiver(onSuccess, onFail);           
+        }
+        // var scan = CreateOrGetScan(id);
+        // scan.SetDefault(defaultResult);
+        // scan.AddReceiver(onSuccess, onFail);
     }
 
     /// <inheritdoc />
